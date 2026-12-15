@@ -4,8 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MissEye — mikropigmentacja skóry głowy i makijaż permanentny</title>
-<meta name="description" content="MissEye — mikropigmentacja skóry głowy, optyczne zagęszczenie włosów i makijaż permanentny. Umów konsultację we Wrześni lub Poznaniu.">
+<meta name="description" content="MissEye — mikropigmentacja skóry głowy i makijaż permanentny. Umów konsultację: Września, Poznań, Środa Wielkopolska, Gniezno, Słupca i Wielkopolska.">
 <link rel="canonical" href="https://lysina.info/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="MissEye">
+<meta property="og:title" content="MissEye — SMP i makijaż permanentny">
+<meta property="og:description" content="Mikropigmentacja skóry głowy i makijaż permanentny. Umów konsultację w Wielkopolsce.">
+<meta property="og:url" content="https://lysina.info/">
+<meta property="og:image" content="https://lysina.info/media/lysina-logo.png">
+<meta property="og:image:alt" content="Logo Lysina">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/media/lysina-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -46,8 +56,8 @@
     border-bottom:1px solid var(--line);
   }
   .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;letter-spacing:.35em;color:var(--accent-2)}
-  .logo span{color:var(--ink)}
+  .logo{display:flex;align-items:center;line-height:0}
+  .logo img{width:56px;height:56px;object-fit:contain;border-radius:50%}
   .nav ul{display:flex;gap:28px;list-style:none}
   .nav ul a{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);transition:color .2s}
   .nav ul a:hover{color:var(--accent-2)}
@@ -152,6 +162,7 @@
   footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--ink-dim);font-size:.8rem;font-weight:300}
   footer b{color:var(--accent-2);letter-spacing:.2em;font-weight:500}
 </style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
@@ -162,11 +173,12 @@
 </svg>
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#" aria-label="MissEye — strona główna"><span>MissEye</span></a>
+    <a class="logo" href="#" aria-label="Lysina — strona główna"><img src="/media/lysina-logo.png" alt="Lysina"></a>
     <ul>
+      <li><a href="#cennik">Cennik</a></li>
+      <li><a href="#warto-wiedziec">Informacje</a></li>
       <li><a href="#uslugi">Usługi</a></li>
-      <li><a href="#proces">Jak to działa</a></li>
-      <li><a href="#efekty">Efekty</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
       <li><a class="cta" href="#rezerwacja">Rezerwuj</a></li>
     </ul>
   </div>
@@ -175,184 +187,26 @@
 <section class="hero">
   <div class="wrap hero-layout">
     <div class="hero-copy">
-      <span class="badge">Beauty zaczyna się od rozmowy · Września / Poznań</span>
-      <h1>Mikropigmentacja, która przywraca<br><em>pewność siebie.</em></h1>
-      <p>Mikropigmentacja skóry głowy i makijaż permanentny. Poznaj ofertę MissEye i umów konsultację.</p>
+      <span class="badge">MissEye · Wielkopolska</span>
+      <h1>SMP.<br><em>Konkretny plan dla Ciebie.</em></h1>
+      <p>Mikropigmentacja skóry głowy i makijaż permanentny. Poznaj możliwości, wybierz termin i porozmawiajmy o efekcie, na którym Ci zależy.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#uslugi">Poznaj ofertę</a>
-        <a class="btn btn-ghost" href="#kontakt">Skontaktuj się ↗</a>
+        <a class="btn btn-primary" href="#rezerwacja">Umów konsultację</a>
+        <a class="btn btn-ghost" href="#cennik">Zobacz cennik <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="hero-facts"><span><strong>SMP</strong> mikropigmentacja skóry głowy</span><span><strong>PM</strong> makijaż permanentny</span><span><strong>Września / Poznań</strong> umów konsultację</span></div>
-    </div>
-    <div class="brand-preview" aria-label="Poznaj MissEye">
-      <a class="brand-tile misseye-tile" href="#misseye">
-        <span class="tile-top">01 / PIGMENTACJA <span aria-hidden="true">↗</span></span>
-        <svg class="brand-mark" aria-hidden="true"><use href="#mark-eye"/></svg>
-        <strong>MissEye<span class="brand-dot">.</span></strong>
-        <span class="tile-bottom">SMP &amp; makijaż permanentny<span>Precyzja. Subtelność. Ty.</span></span>
-      </a>
-      <p class="preview-caption">Precyzja. Subtelność. Ty.</p>
-    </div>
-  </div>
-</section>
-
-<section class="services" id="uslugi">
-  <div class="wrap">
-    <div class="section-heading">
-      <div><p class="kicker">Oferta MissEye</p><h2 class="title">Dobra opieka ma specjalizację.</h2></div>
-      <p class="lead">Mikropigmentacja skóry głowy i makijaż permanentny. Pierwsza konsultacja GRATIS — wybierz usługę i sprawdź <a href="#cennik">cennik</a>.</p>
-    </div>
-    <div class="brand-services">
-      <article class="brand-group misseye-group" id="misseye">
-        <div class="brand-heading"><svg class="brand-mark" aria-hidden="true"><use href="#mark-eye"/></svg><div><h3>MissEye</h3><p>Pigmentacja dopasowana do Ciebie</p></div><span class="brand-tag">SMP / PM</span></div>
-        <div class="specialist-profile">
-          <img class="specialist-portrait" src="media/misseye-specialist.webp" width="150" height="150" loading="lazy" decoding="async" alt="Specjalistka MissEye — SMP i makijaż permanentny.">
-          <div class="specialist-intro">
-            <span class="specialist-role">Specjalistka SMP / PM</span>
-            <h4>MissEye</h4>
-            <p>SMP / makijaż permanentny</p>
-          </div>
-        </div>
-        <p class="specialist-caption">Września i Poznań · miejsce ustalane z managerem · jeden kalendarz MissEye</p>
-        <p class="specialist-hours">Poniedziałek–piątek: 8:00–20:00<br>Sobota: 10:00–20:00</p>
-        <a class="consultation-offer" href="#rezerwacja" data-service="smp"><strong>Pierwsza konsultacja GRATIS</strong><small>Uprawnienie potwierdza manager. Umów konsultację ↗</small></a>
-        <a class="specialist-manager" href="tel:+48665638033" aria-label="Zadzwoń do managera: +48 665 638 033"><span>Kontakt MissEye</span><strong>665 638 033</strong></a>
-        <div class="service-pair">
-          <div class="service-detail">
-            <span class="service-code">SMP</span>
-            <h4>Mikropigmentacja skóry głowy</h4>
-            <p>Porozmawiaj o optycznym zagęszczeniu włosów, efekcie krótko ogolonej głowy i możliwościach kamuflażu blizn.</p>
-            <a class="service-link" href="#rezerwacja" data-service="smp">Konsultacja SMP <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="service-detail">
-            <span class="service-code">PM</span>
-            <h4>Makijaż permanentny</h4>
-            <p>Dobór efektu, kształtu i pigmentu. Omówimy Twoje oczekiwania, możliwości zabiegu i indywidualny plan.</p>
-            <a class="service-link" href="#rezerwacja" data-service="brwi">Konsultacja PM <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="proces">
-  <div class="wrap">
-    <p class="kicker">Krok po kroku</p>
-    <h2 class="title">Od pierwszej rozmowy do Twojej wizyty.</h2>
-    <div class="steps">
-      <div class="step">
-        <div class="n">Krok 01</div>
-        <h3>Wybierz usługę</h3>
-        <p>Wybierz usługę MissEye. Podczas konsultacji omówimy Twoje oczekiwania i możliwy plan działania.</p>
-      </div>
-      <div class="step">
-        <div class="n">Krok 02</div>
-        <h3>Wybierz wariant i termin</h3>
-        <p>Konsultacja trwa 30 minut. Pełne zabiegi mają własne czasy — system rezerwuje cały wymagany przedział.</p>
-      </div>
-      <div class="step">
-        <div class="n">Krok 03</div>
-        <h3>Ustal plan</h3>
-        <p>Podczas spotkania omówicie oczekiwania, możliwości, przeciwwskazania, cenę i czas właściwego zabiegu.</p>
-      </div>
-      <div class="step">
-        <div class="n">Krok 04</div>
-        <h3>Zostańmy w kontakcie</h3>
-        <p>Jeden manager obsługuje wspólny telefon i WhatsApp. Pomoże w pytaniach oraz zmianie lub odwołaniu wizyty.</p>
+      <div class="hero-facts">
+        <span><strong>SMP</strong><small>Mikropigmentacja skóry głowy</small></span>
+        <span><strong>PM</strong><small>Makijaż permanentny</small></span>
+        <span><strong>Twoje tempo</strong><small>Konsultacja przed decyzją</small></span>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="why" id="dlaczego">
-  <div class="wrap">
-    <p class="kicker">Podejście MissEye</p>
-    <h2 class="title">Precyzja i indywidualne podejście.</h2>
-    <div class="why-grid">
-      <div class="why-item">
-        <div class="ico">🌿</div>
-        <h3>Specjalizacja</h3>
-        <p>Oferta MissEye obejmuje mikropigmentację skóry głowy i makijaż permanentny.</p>
+    <div class="hero-visual">
+      <img src="media/misseye-gabinet.webp" width="720" height="1280" fetchpriority="high" decoding="async" alt="Specjalistka MissEye — mikropigmentacja skóry głowy i makijaż permanentny.">
+      <div class="hero-photo-caption">
+        <span class="hero-photo-mark" aria-hidden="true"><svg class="brand-mark"><use href="#mark-eye"/></svg></span>
+        <span><strong>MissEye</strong><small>Precyzja. Subtelność. Ty.</small></span>
+        <a href="#misseye" aria-label="Poznaj ofertę MissEye">↗</a>
       </div>
-      <div class="why-item">
-        <div class="ico">🎯</div>
-        <h3>Czas tylko dla Ciebie</h3>
-        <p>Rezerwacja blokuje czas potrzebny na konsultację lub zabieg w kalendarzu MissEye.</p>
-      </div>
-      <div class="why-item">
-        <div class="ico">🤍</div>
-        <h3>Indywidualne podejście</h3>
-        <p>Najpierw rozmawiamy o potrzebach. Zakres i koszt zabiegu ustalamy indywidualnie, bez zgadywania online.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="efekty">
-  <div class="wrap">
-    <p class="kicker">Portfolio MissEye</p>
-    <h2 class="title">Subtelność widoczna w detalach.</h2>
-    <div class="portfolio-columns">
-      <article class="eye-portfolio" id="portfolio-misseye">
-        <p class="lead">Zajrzyj do gabinetu MissEye i poznaj kulisy pigmentacji. Poniższe filmy przedstawiają wyłącznie tę markę.</p>
-        <div class="video-gallery">
-          <figure class="video-card">
-            <video controls playsinline preload="none" poster="media/misseye-gabinet.webp" width="720" height="1280" aria-labelledby="film-gabinet">
-              <source src="media/misseye-gabinet.mp4" type="video/mp4">
-              Twoja przeglądarka nie obsługuje wideo. <a href="media/misseye-gabinet.mp4">Otwórz film „Poznaj gabinet”.</a>
-            </video>
-            <figcaption><h3 id="film-gabinet">Poznaj gabinet</h3></figcaption>
-            <p class="video-error" role="alert" hidden>Nie udało się odtworzyć filmu. <a href="media/misseye-gabinet.mp4" target="_blank" rel="noopener">Otwórz plik MP4 w osobnej karcie.</a></p>
-          </figure>
-          <figure class="video-card">
-            <video controls playsinline preload="none" poster="media/przed-i-po.webp" width="720" height="1280" aria-labelledby="film-przed-po">
-              <source src="media/przed-i-po.mp4" type="video/mp4">
-              Twoja przeglądarka nie obsługuje wideo. <a href="media/przed-i-po.mp4">Otwórz film „Przed i po”.</a>
-            </video>
-            <figcaption><h3 id="film-przed-po">Przed i po</h3></figcaption>
-            <p class="video-error" role="alert" hidden>Nie udało się odtworzyć filmu. <a href="media/przed-i-po.mp4" target="_blank" rel="noopener">Otwórz plik MP4 w osobnej karcie.</a></p>
-          </figure>
-          <figure class="video-card">
-            <video controls playsinline preload="none" poster="media/perfect-love.webp" width="720" height="1280" aria-labelledby="film-perfect-love">
-              <source src="media/perfect-love.mp4" type="video/mp4">
-              Twoja przeglądarka nie obsługuje wideo. <a href="media/perfect-love.mp4">Otwórz film „Perfect Love”.</a>
-            </video>
-            <figcaption><h3 id="film-perfect-love">Perfect Love</h3></figcaption>
-            <p class="video-error" role="alert" hidden>Nie udało się odtworzyć filmu. <a href="media/perfect-love.mp4" target="_blank" rel="noopener">Otwórz plik MP4 w osobnej karcie.</a></p>
-          </figure>
-          <figure class="video-card">
-            <video controls playsinline preload="none" poster="media/dynamiczny.webp" width="720" height="1280" aria-labelledby="film-kulisy">
-              <source src="media/dynamiczny.mp4" type="video/mp4">
-              Twoja przeglądarka nie obsługuje wideo. <a href="media/dynamiczny.mp4">Otwórz film „MISSEYE — kulisy pracy”.</a>
-            </video>
-            <figcaption><h3 id="film-kulisy">MISSEYE — kulisy pracy</h3></figcaption>
-            <p class="video-error" role="alert" hidden>Nie udało się odtworzyć filmu. <a href="media/dynamiczny.mp4" target="_blank" rel="noopener">Otwórz plik MP4 w osobnej karcie.</a></p>
-          </figure>
-          <figure class="video-card">
-            <video controls playsinline preload="none" poster="media/wizyta-w-gabinecie.webp" width="720" height="1280" aria-labelledby="film-wizyta">
-              <source src="media/wizyta-w-gabinecie.mp4" type="video/mp4">
-              Twoja przeglądarka nie obsługuje wideo. <a href="media/wizyta-w-gabinecie.mp4">Otwórz film „Wizyta w gabinecie”.</a>
-            </video>
-            <figcaption><h3 id="film-wizyta">Wizyta w gabinecie</h3></figcaption>
-            <p class="video-error" role="alert" hidden>Nie udało się odtworzyć filmu. <a href="media/wizyta-w-gabinecie.mp4" target="_blank" rel="noopener">Otwórz plik MP4 w osobnej karcie.</a></p>
-          </figure>
-        </div>
-        <p class="gallery-note">Filmy uruchamiasz samodzielnie. Dźwięk i pełny ekran są dostępne w odtwarzaczu.</p>
-      </article>
-      </div>
-    <p class="lead">Więcej prac i informacji o mikropigmentacji skóry głowy znajdziesz na Instagramie MissEye.</p>
-    <div class="ig-cards specialist-socials">
-      <a class="ig-card" href="https://instagram.com/misseye.smp" target="_blank" rel="noopener">
-        <span class="handle">@misseye.smp</span>
-        <p>Mikropigmentacja skóry głowy — efekty zagęszczenia, kamuflaż blizn, metamorfozy przed / po.</p>
-        <span class="go">Zobacz na Instagramie →</span>
-      </a>
-      <a class="ig-card" href="https://instagram.com/misseye.pm" target="_blank" rel="noopener">
-        <span class="handle">@misseye.pm</span>
-        <p>Makijaż permanentny brwi — naturalne cieniowanie, projekty łuków brwiowych, efekty prac.</p>
-        <span class="go">Zobacz na Instagramie →</span>
-      </a>
     </div>
   </div>
 </section>
@@ -360,35 +214,12 @@
 <section class="booking" id="rezerwacja">
   <div class="wrap">
     <p class="kicker">Rezerwacje online</p>
-    <h2 class="title">Twoja marka. Twoja specjalistka. Twój termin.</h2>
-    <p class="lead">Konsultacja trwa 30 minut, ale rezerwujemy na nią pełną godzinę. Czas zabiegów zaokrąglamy w kalendarzu w górę do pełnych godzin, np. 90 → 120 minut. Kolejne etapy rezerwuje się osobno; cenę i kwalifikację potwierdza specjalistka.</p>
-    <p class="booking-note">MissEye przyjmuje we Wrześni i Poznaniu. Miejsce potwierdź z managerem przed wizytą: 665 638 033. Rezerwacja online dotyczy terminu, nie wyboru adresu.</p>
-    <section class="public-offer" id="cennik" aria-labelledby="offer-title">
-      <h3 id="offer-title">Cennik usług</h3>
-      <p class="offer-promotion"><strong>Pierwsza konsultacja MissEye GRATIS.</strong> Uprawnienie potwierdza manager; ceny konsultacji poniżej dotyczą kolejnych wizyt.</p>
-      <p>Wszystkie kwoty w PLN. „Od” to cena początkowa. Brak kwoty oznacza cenę do ustalenia z managerem. Rezerwacja nie pobiera opłaty.</p>
-      <p id="offer-status" role="status">Wczytuję cennik…</p>
-      <div id="offer-catalog" class="offer-columns"></div>
-    </section>
+    <h2 class="title">Zarezerwuj czas dla siebie.</h2>
+    <p class="lead">Wybierz usługę, dzień i godzinę. Zakres i cenę zabiegu omówisz ze specjalistką; kolejne etapy rezerwuje się osobno.</p>
+    <p class="booking-note booking-area">Września · Poznań · Środa Wielkopolska · Gniezno · Słupca · Wielkopolska<br>Miejsce wizyty ustal z managerem przed spotkaniem.</p>
     <div class="booking-layout">
-      <div>
-        <h3 class="title">Kiedy się spotkamy?</h3>
-        <ul class="booking-hours">
-          <li>Poniedziałek–piątek: 8:00–20:00</li>
-          <li>Sobota: 10:00–20:00</li>
-          <li>Niedziela: brak zapisów online</li>
-        </ul>
-        <p class="booking-note">Godziny MissEye według czasu polskiego. Rezerwacje do 90 dni naprzód. Wszystkie usługi MissEye korzystają z jednego kalendarza. Zapis nie blokuje Booksy.</p>
-        <a class="btn btn-primary" href="https://wa.me/48665638033" target="_blank" rel="noopener noreferrer">Napisz na WhatsApp</a>
-        <a class="manager-quick-contact" href="tel:+48665638033" aria-label="Zadzwoń do managera: +48 665 638 033">
-          <span>Twój kontakt do managera</span>
-          <strong>665 638 033</strong>
-          <small>MissEye · telefon +48</small>
-        </a>
-        <p class="booking-note" id="booking-wa-note">Sprawdzam dostępność potwierdzeń WhatsApp…</p>
-        <p class="booking-note">Zmiana lub odwołanie wizyty: napisz do salonu i podaj numer rezerwacji. Samo otwarcie rozmowy nie wysyła wiadomości.</p>
-      </div>
-      <div>
+      <div class="booking-calendar">
+        <h3 class="calendar-heading">Wybierz termin wizyty</h3>
         <form class="booking-form" id="booking-form">
           <fieldset class="booking-fields" id="booking-fields" disabled>
             <label>Usługa MissEye
@@ -447,6 +278,32 @@
           <button class="text-button" id="booking-new" type="button">Zarezerwuj kolejną wizytę</button>
         </div>
       </div>
+      <aside class="booking-sidebar">
+        <section class="public-offer" id="cennik" aria-labelledby="offer-title">
+          <h3 id="offer-title">Cennik usług</h3>
+          <p class="offer-promotion"><strong>Pierwsza konsultacja MissEye GRATIS.</strong> Uprawnienie potwierdza manager; ceny konsultacji poniżej dotyczą kolejnych wizyt.</p>
+          <p>Wszystkie kwoty w PLN. „Od” to cena początkowa. Brak kwoty oznacza cenę do ustalenia z managerem. Rezerwacja nie pobiera opłaty.</p>
+          <p id="offer-status" role="status">Wczytuję cennik…</p>
+          <div id="offer-catalog" class="offer-columns"></div>
+        </section>
+        <div class="booking-info">
+        <h3 class="title">Kiedy się spotkamy?</h3>
+        <ul class="booking-hours">
+          <li>Poniedziałek–piątek: 8:00–20:00</li>
+          <li>Sobota: 10:00–20:00</li>
+          <li>Niedziela: brak zapisów online</li>
+        </ul>
+        <p class="booking-note">Godziny MissEye według czasu polskiego. Rezerwacje do 90 dni naprzód. Wszystkie usługi MissEye korzystają z jednego kalendarza. Zapis nie blokuje Booksy.</p>
+        <a class="btn btn-primary" href="https://wa.me/48665638033" target="_blank" rel="noopener noreferrer">Napisz na WhatsApp</a>
+        <a class="manager-quick-contact" href="tel:+48665638033" aria-label="Zadzwoń do managera: +48 665 638 033">
+          <span>Twój kontakt do managera</span>
+          <strong>665 638 033</strong>
+          <small>MissEye · telefon +48</small>
+        </a>
+        <p class="booking-note" id="booking-wa-note">Sprawdzam dostępność potwierdzeń WhatsApp…</p>
+        <p class="booking-note">Zmiana lub odwołanie wizyty: napisz do salonu i podaj numer rezerwacji. Samo otwarcie rozmowy nie wysyła wiadomości.</p>
+        </div>
+      </aside>
     </div>
     <div class="privacy" id="dane-rezerwacji">
       <h3>Dane rezerwacji</h3>
@@ -457,10 +314,227 @@
   </div>
 </section>
 
+<section class="knowledge" id="warto-wiedziec" aria-labelledby="knowledge-title">
+  <div class="wrap">
+    <div class="knowledge-heading">
+      <div>
+        <p class="kicker">SMP bez niedomówień</p>
+        <h2 class="title" id="knowledge-title">Wszystko, co warto wiedzieć.</h2>
+      </div>
+      <p class="lead">Konkretne informacje przed wizytą. Bez presji — decyzję podejmujesz w swoim tempie.</p>
+    </div>
+    <div class="knowledge-grid">
+      <article class="knowledge-card knowledge-card-featured">
+        <span class="knowledge-label">01 / podstawy</span>
+        <h3>Czym jest SMP</h3>
+        <p>Mikropigmentacja skóry głowy to wprowadzanie pigmentu w skórę, aby optycznie zagęścić włosy, odtworzyć efekt krótko ogolonej głowy lub pomóc w kamuflażu blizn.</p>
+        <a href="#rezerwacja" data-service="smp">Umów konsultację SMP <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="knowledge-card">
+        <span class="knowledge-label">02 / przed wizytą</span>
+        <h3>Jak się przygotować do konsultacji</h3>
+        <p>Przemyśl, jaki efekt Cię interesuje, i przygotuj pytania. Jeśli masz zdjęcia inspiracji, możesz je pokazać podczas rozmowy.</p>
+        <a href="#kontakt">Zapytaj o szczegóły <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="knowledge-card">
+        <span class="knowledge-label">03 / konsultacja</span>
+        <h3>Ile trwa konsultacja i co zawiera</h3>
+        <p>Konsultacja SMP trwa 30 minut. Omawiamy Twoje oczekiwania, możliwości, plan, czas i cenę ewentualnego zabiegu.</p>
+        <a href="#cennik">Sprawdź cennik <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="knowledge-card knowledge-card-faq">
+        <span class="knowledge-label">04 / informacje</span>
+        <h3>Pytania i odpowiedzi</h3>
+        <details>
+          <summary>Czy konsultacja zobowiązuje do zabiegu?</summary>
+          <p>Nie. Konsultacja służy rozmowie o możliwościach; decyzję podejmujesz później.</p>
+        </details>
+        <details>
+          <summary>Ile kosztuje pierwsza konsultacja?</summary>
+          <p>Może być bezpłatna. Uprawnienie potwierdza manager; ceny kolejnych wizyt sprawdzisz w cenniku.</p>
+        </details>
+        <details>
+          <summary>Gdzie odbędzie się wizyta?</summary>
+          <p>Obszar działania obejmuje Wielkopolskę. Dokładne miejsce ustal z managerem przed spotkaniem.</p>
+        </details>
+      </article>
+      <article class="knowledge-card">
+        <span class="knowledge-label">05 / doświadczenia</span>
+        <h3>Opinie</h3>
+        <p>Chcesz poznać doświadczenia innych klientów? Zapytaj managera o dostępne opinie i zobacz materiały z pracy MissEye.</p>
+        <a href="#efekty">Zobacz portfolio <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="knowledge-card">
+        <span class="knowledge-label">06 / warto wiedzieć</span>
+        <h3>Ciekawostki</h3>
+        <p>SMP nie powoduje odrostu włosów — pigment tworzy wizualne wrażenie krótkich włosów lub większej gęstości. Plan dobierany jest indywidualnie.</p>
+        <a href="#uslugi">Poznaj możliwości <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="knowledge-card knowledge-card-accent">
+        <span class="knowledge-label">07 / aktualności</span>
+        <h3>Nowość</h3>
+        <p>Interesują Cię aktualności i nowe możliwości? Skontaktuj się z managerem lub obserwuj profil SMP.</p>
+        <a href="https://instagram.com/misseye.smp" target="_blank" rel="noopener">Instagram SMP <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="knowledge-card">
+        <span class="knowledge-label">08 / współpraca</span>
+        <h3>Modele</h3>
+        <p>Chcesz dowiedzieć się o możliwości udziału jako model? Zapytaj o aktualny nabór i jego warunki.</p>
+        <a href="https://wa.me/48665638033" target="_blank" rel="noopener noreferrer">Napisz do nas <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="knowledge-card">
+        <span class="knowledge-label">09 / zasady</span>
+        <h3>Regulamin</h3>
+        <p>Pełny regulamin nie jest jeszcze dostępny na stronie. Przed wizytą zapytaj managera o zasady zapisu, zmiany i odwołania terminu.</p>
+        <a href="#kontakt">Kontakt z managerem <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="uslugi">
+  <div class="wrap">
+    <div class="section-heading">
+      <div><p class="kicker">Poznaj ofertę</p><h2 class="title">Dwa kierunki. Jedno uważne podejście.</h2></div>
+      <p class="lead">Wybierz temat, który chcesz omówić, i <a href="#cennik">sprawdź cennik</a>.</p>
+    </div>
+    <div class="brand-services">
+      <article class="brand-group misseye-group" id="misseye">
+        <div class="brand-heading"><svg class="brand-mark" aria-hidden="true"><use href="#mark-eye"/></svg><div><h3>MissEye</h3><p>Pigmentacja dopasowana do Ciebie</p></div><span class="brand-tag">SMP / PM</span></div>
+        <div class="specialist-profile">
+          <img class="specialist-portrait" src="media/misseye-specialist.webp" width="150" height="150" loading="lazy" decoding="async" alt="Portret specjalistki MissEye.">
+          <div class="specialist-intro">
+            <span class="specialist-role">Twoja specjalistka</span>
+            <h4>MissEye</h4>
+            <p>SMP · makijaż permanentny</p>
+          </div>
+        </div>
+        <p class="specialist-caption">Najpierw słucham, potem proponuję rozwiązania dopasowane do Twoich oczekiwań.</p>
+        <a class="consultation-offer" href="#rezerwacja" data-service="smp"><strong>Zacznijmy od rozmowy</strong><small>Pierwsza konsultacja może być bezpłatna. Zapytaj managera i wybierz termin ↗</small></a>
+        <div class="service-pair">
+          <div class="service-detail">
+            <span class="service-code">SMP</span>
+            <h4>Mikropigmentacja skóry głowy</h4>
+            <p>Optyczne zagęszczenie włosów, efekt krótko ogolonej głowy lub kamuflaż blizn — możliwości omawiamy indywidualnie podczas konsultacji.</p>
+            <a class="service-link" href="#rezerwacja" data-service="smp">Konsultacja SMP <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="service-detail">
+            <span class="service-code">PM</span>
+            <h4>Makijaż permanentny</h4>
+            <p>Porozmawiajmy o kształcie, kolorze i efekcie, na którym Ci zależy. Wspólnie omówimy możliwości i kolejny krok.</p>
+            <a class="service-link" href="#rezerwacja" data-service="brwi">Konsultacja PM <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="proces">
+  <div class="wrap">
+    <p class="kicker">Spokojnie, krok po kroku</p>
+    <h2 class="title">Najpierw rozmowa. Potem Twój plan.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="n">Krok 01</div>
+        <h3>Powiedz, czego potrzebujesz</h3>
+        <p>Wybierz konsultację SMP lub PM. Nie musisz znać wszystkich szczegółów — od tego zaczyna się rozmowa.</p>
+      </div>
+      <div class="step">
+        <div class="n">Krok 02</div>
+        <h3>Wybierz dogodny termin</h3>
+        <p>Sprawdź dostępne dni i godziny, a następnie wybierz termin, który Ci odpowiada.</p>
+      </div>
+      <div class="step">
+        <div class="n">Krok 03</div>
+        <h3>Omówmy możliwości</h3>
+        <p>Podczas spotkania porozmawiacie o oczekiwaniach, możliwościach, cenie i czasie ewentualnego zabiegu.</p>
+      </div>
+      <div class="step">
+        <div class="n">Krok 04</div>
+        <h3>Zdecyduj bez presji</h3>
+        <p>Po konsultacji spokojnie zdecydujesz, co dalej. Jeśli pojawią się pytania, manager jest pod telefonem i na WhatsAppie.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="efekty">
+  <div class="wrap">
+    <p class="kicker">Portfolio MissEye</p>
+    <h2 class="title">Poznaj MissEye bliżej.</h2>
+    <div class="portfolio-columns">
+      <article class="eye-portfolio" id="portfolio-misseye">
+        <p class="lead">Zobacz gabinet, poznaj atmosferę i materiały MissEye. Wybierz film, który chcesz obejrzeć.</p>
+        <div class="video-gallery">
+          <figure class="video-card">
+            <video controls playsinline preload="none" poster="media/misseye-gabinet.webp" width="720" height="1280" aria-labelledby="film-gabinet">
+              <source src="media/misseye-gabinet.mp4" type="video/mp4">
+              Twoja przeglądarka nie obsługuje wideo. <a href="media/misseye-gabinet.mp4">Otwórz film „Poznaj gabinet”.</a>
+            </video>
+            <figcaption><h3 id="film-gabinet">Poznaj gabinet</h3></figcaption>
+            <p class="video-error" role="alert" hidden>Nie udało się odtworzyć filmu. <a href="media/misseye-gabinet.mp4" target="_blank" rel="noopener">Otwórz plik MP4 w osobnej karcie.</a></p>
+          </figure>
+          <figure class="video-card">
+            <video controls playsinline preload="none" poster="media/przed-i-po.webp" width="720" height="1280" aria-labelledby="film-przed-po">
+              <source src="media/przed-i-po.mp4" type="video/mp4">
+              Twoja przeglądarka nie obsługuje wideo. <a href="media/przed-i-po.mp4">Otwórz film „Przed i po”.</a>
+            </video>
+            <figcaption><h3 id="film-przed-po">Przed i po</h3></figcaption>
+            <p class="video-error" role="alert" hidden>Nie udało się odtworzyć filmu. <a href="media/przed-i-po.mp4" target="_blank" rel="noopener">Otwórz plik MP4 w osobnej karcie.</a></p>
+          </figure>
+          <figure class="video-card">
+            <video controls playsinline preload="none" poster="media/perfect-love.webp" width="720" height="1280" aria-labelledby="film-perfect-love">
+              <source src="media/perfect-love.mp4" type="video/mp4">
+              Twoja przeglądarka nie obsługuje wideo. <a href="media/perfect-love.mp4">Otwórz film „Perfect Love”.</a>
+            </video>
+            <figcaption><h3 id="film-perfect-love">Perfect Love</h3></figcaption>
+            <p class="video-error" role="alert" hidden>Nie udało się odtworzyć filmu. <a href="media/perfect-love.mp4" target="_blank" rel="noopener">Otwórz plik MP4 w osobnej karcie.</a></p>
+          </figure>
+        </div>
+        <details class="more-videos">
+          <summary>Zobacz więcej filmów</summary>
+          <div class="video-gallery">
+            <figure class="video-card">
+              <video controls playsinline preload="none" poster="media/dynamiczny.webp" width="720" height="1280" aria-labelledby="film-kulisy">
+                <source src="media/dynamiczny.mp4" type="video/mp4">
+                Twoja przeglądarka nie obsługuje wideo. <a href="media/dynamiczny.mp4">Otwórz film „MISSEYE — kulisy pracy”.</a>
+              </video>
+              <figcaption><h3 id="film-kulisy">MISSEYE — kulisy pracy</h3></figcaption>
+              <p class="video-error" role="alert" hidden>Nie udało się odtworzyć filmu. <a href="media/dynamiczny.mp4" target="_blank" rel="noopener">Otwórz plik MP4 w osobnej karcie.</a></p>
+            </figure>
+            <figure class="video-card">
+              <video controls playsinline preload="none" poster="media/wizyta-w-gabinecie.webp" width="720" height="1280" aria-labelledby="film-wizyta">
+                <source src="media/wizyta-w-gabinecie.mp4" type="video/mp4">
+                Twoja przeglądarka nie obsługuje wideo. <a href="media/wizyta-w-gabinecie.mp4">Otwórz film „Wizyta w gabinecie”.</a>
+              </video>
+              <figcaption><h3 id="film-wizyta">Wizyta w gabinecie</h3></figcaption>
+              <p class="video-error" role="alert" hidden>Nie udało się odtworzyć filmu. <a href="media/wizyta-w-gabinecie.mp4" target="_blank" rel="noopener">Otwórz plik MP4 w osobnej karcie.</a></p>
+            </figure>
+          </div>
+        </details>
+      </article>
+      </div>
+    <p class="lead">Zostańmy w kontakcie również poza wizytą — zajrzyj na Instagram MissEye.</p>
+    <div class="ig-cards specialist-socials">
+      <a class="ig-card" href="https://instagram.com/misseye.smp" target="_blank" rel="noopener">
+        <span class="handle">@misseye.smp</span>
+        <p>Mikropigmentacja skóry głowy — efekty zagęszczenia, kamuflaż blizn, metamorfozy przed / po.</p>
+        <span class="go">Zobacz na Instagramie →</span>
+      </a>
+      <a class="ig-card" href="https://instagram.com/misseye.pm" target="_blank" rel="noopener">
+        <span class="handle">@misseye.pm</span>
+        <p>Makijaż permanentny brwi — naturalne cieniowanie, projekty łuków brwiowych, efekty prac.</p>
+        <span class="go">Zobacz na Instagramie →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="contact" id="kontakt">
   <div class="wrap">
     <p class="kicker">Kontakt MissEye</p>
-    <h2 class="title">Daj sobie chwilę. Resztę ustalimy razem.</h2>
+    <h2 class="title">Masz pytanie? Porozmawiajmy.</h2>
     <div class="manager-contact">
       <span class="manager-contact-label">Manager MissEye</span>
       <a class="manager-phone" href="tel:+48665638033" aria-label="Zadzwoń do managera: +48 665 638 033">
@@ -469,7 +543,7 @@
       </a>
       <span class="manager-contact-hint">Telefon / WhatsApp · +48</span>
     </div>
-    <p class="loc">MissEye · Września / Poznań · miejsce wizyty do uzgodnienia</p>
+    <p class="loc">Września · Poznań · Środa Wielkopolska · Gniezno · Słupca · Wielkopolska<br>Miejsce wizyty do uzgodnienia z managerem.</p>
     <div class="contact-links">
       <a class="btn btn-primary" href="#rezerwacja">Rezerwacja online</a>
       <a class="btn btn-ghost" href="https://wa.me/48665638033" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -482,7 +556,7 @@
 
 <footer>
   <div class="wrap">
-    <b>MissEye</b> &nbsp;•&nbsp; Mikropigmentacja skóry głowy / makijaż permanentny &nbsp;•&nbsp; Września / Poznań<br>
+    <b>MissEye</b> &nbsp;•&nbsp; Mikropigmentacja skóry głowy / makijaż permanentny &nbsp;•&nbsp; Wielkopolska<br>
      © 2026
   </div>
 </footer>

@@ -113,7 +113,7 @@ async function loadSlots() {
     return;
   }
   document.querySelector('#booking-provider').textContent =
-    `${details.specialist} · usługa ${details.minutes} min, rezerwacja ${details.reservedMinutes} min. ${details.location}. Termin blokuje tylko kalendarz tej osoby.`;
+    `${details.specialist} · ${details.location}.`;
   const sequence = ++loadSequence;
   document.querySelector('#booking-price').textContent = 'Sprawdzam cenę…';
   selectedTime = '';
@@ -131,7 +131,7 @@ async function loadSlots() {
     config.offer.revision = availability.offerRevision;
     document.querySelector('#booking-price').textContent = consultationPrice(details, availability.priceLabel);
     document.querySelector('#booking-provider').textContent =
-      `${details.specialist} · usługa ${details.minutes} min, rezerwacja ${details.reservedMinutes} min. Miejsce w wybranym dniu: ${availability.location}.`;
+      `${details.specialist} · Miejsce w wybranym dniu: ${availability.location}.`;
     daysStrip.replaceChildren();
     for (const day of days) {
       const button = document.createElement('button');

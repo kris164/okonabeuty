@@ -29,3 +29,11 @@ for (const video of galleryVideos) {
     }
   });
 }
+
+for (const details of document.querySelectorAll('.more-videos')) {
+  details.addEventListener('toggle', () => {
+    if (!details.open) {
+      for (const video of details.querySelectorAll('video')) video.pause();
+    }
+  });
+}

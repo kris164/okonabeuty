@@ -25,6 +25,9 @@ check(array_keys($offer['prices']) === $serviceIds, 'Offer prices must match the
 check(array_keys($offer) === ['revision', 'prices'], 'The MissEye offer must not include unrelated weekly location settings.');
 check(\Misseye\visitLocation('smp')['label'] === \Misseye\SERVICE_AREA,
     'MissEye appointments must keep their manager-confirmed location.');
+foreach (['Września', 'Poznań', 'Środa Wielkopolska', 'Gniezno', 'Słupca', 'Wielkopolska'] as $area) {
+    check(str_contains(\Misseye\visitLocation('smp')['label'], $area), 'The service area must include ' . $area . '.');
+}
 
 try {
     \Misseye\serviceFor('nails');

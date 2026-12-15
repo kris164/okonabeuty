@@ -14,7 +14,7 @@ require_once __DIR__ . DIRECTORY_SEPARATOR . 'email.php';
 
 const ZONE = 'Europe/Warsaw';
 const WHATSAPP_NUMBER = '48665638033';
-const SERVICE_AREA = 'Września lub Poznań — lokalizacja ustalana z managerem';
+const SERVICE_AREA = 'Września, Poznań, Środa Wielkopolska, Gniezno, Słupca i Wielkopolska — miejsce wizyty ustalane z managerem';
 const NOTIFICATIONS = ['pending', 'sending', 'accepted', 'failed', 'unknown', 'not_requested', 'unconfigured'];
 
 final class HttpError extends RuntimeException

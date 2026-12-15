@@ -72,7 +72,8 @@ function prepareForms(data) {
   fillSelect(specialistFilter, data.specialists, true);
   const orderedServices = data.specialists.flatMap(person => data.services.filter(item => item.specialistId === person.id));
   fillSelect(document.querySelector('#create-service'), orderedServices.map(item => ({
-    id: item.id, name: `${item.brand} · ${item.name} (${item.minutes} min; kalendarz ${item.reservedMinutes} min) · ${item.priceLabel}`,
+    id: item.id,
+    name: `${item.brand} · ${item.name} · ${item.isConsultation ? 'bezpłatna konsultacja' : item.isTreatmentSession ? 'sesja 2–3 godz. (kalendarz 3 godz.)' : `${item.minutes} min`}`,
   })));
   if (!catalog) {
     fillSelect(document.querySelector('#block-specialist'), data.specialists);
@@ -83,46 +84,11 @@ function prepareForms(data) {
       input.value = date.value < data.today ? data.today : date.value;
     }
   }
-  prepareOffer(data);
   document.querySelector('#create-email-consent').disabled = !data.emailReminders;
   document.querySelector('#admin-email-note').textContent = data.emailReminders
     ? 'E-mail: integracja poczty włączona. Przypomnienia wymagają uruchomienia zadania cron. Przyjęcie przez serwer poczty nie potwierdza doręczenia; failed/unknown sprawdź ręcznie.'
     : 'E-mail: wysyłka wyłączona do konfiguracji poczty na hostingu i zadania cron. Adresów do przypomnień nie zbieramy.';
   catalog = data;
-}
-
-function prepareOffer(data) {
-  const form = document.querySelector('#admin-offer');
-  if (form.dataset.loaded) return;
-  form.dataset.loaded = 'true';
-  form.dataset.revision = String(data.offer.revision);
-  const fields = document.querySelector('#offer-fields');
-  fields.replaceChildren();
-  for (const service of data.services) {
-    const row = document.createElement('div');
-    row.className = 'offer-price-row';
-    const title = document.createElement('span');
-    title.textContent = `${service.brand} · ${service.name}${service.firstConsultationFree ? ' — kolejne konsultacje' : ''}`;
-    const amountLabel = document.createElement('label');
-    amountLabel.textContent = 'Kwota PLN (puste = do ustalenia)';
-    const amount = document.createElement('input');
-    amount.type = 'text';
-    amount.inputMode = 'decimal';
-    amount.pattern = '[0-9]{1,6}([.,][0-9]{1,2})?';
-    amount.maxLength = 9;
-    amount.dataset.price = service.id;
-    amount.value = service.price.amount === null ? '' : (service.price.amount / 100).toFixed(2);
-    amountLabel.append(amount);
-    const modeLabel = document.createElement('label');
-    modeLabel.textContent = 'Rodzaj ceny';
-    const mode = document.createElement('select');
-    mode.dataset.mode = service.id;
-    mode.append(new Option('Cena stała', 'fixed'), new Option('Cena od', 'from'));
-    mode.value = service.price.mode;
-    modeLabel.append(mode);
-    row.append(title, amountLabel, modeLabel);
-    fields.append(row);
-  }
 }
 
 // Keep the same payload after an uncertain network outcome; never create a second appointment.
@@ -146,8 +112,7 @@ function wireMutation(form, path, makePayload, onSaved = () => {}) {
       if (token !== operationToken) return;
       onSaved();
       pending = null;
-      message.textContent = path === '/api/admin/offer'
-        ? 'Zapisano cennik MissEye.' : 'Zapisano. Zmianę terminu lub odwołanie przekaż klientowi osobno.';
+      message.textContent = 'Zapisano. Zmianę terminu lub odwołanie przekaż klientowi osobno.';
       form.querySelector('fieldset').disabled = false;
       submit.textContent = initialText;
       await load();
@@ -236,9 +201,12 @@ function entryCard(entry, services) {
   if (isBlock) {
     paragraph(card, `${catalog.specialists.find(item => item.id === person).name} · do ${entry.end_date}, ${entry.end_time}`);
   } else {
-    paragraph(card, `${details.brand} · ${details.name} · usługa ${entry.minutes} min, kalendarz ${entry.reserved_minutes} min`);
+    const duration = details.isTreatmentSession
+      ? 'sesja ok. 2–3 godz.; kalendarz 3 godz.'
+      : `wizyta ${entry.minutes} min; kalendarz ${entry.reserved_minutes} min`;
+    paragraph(card, `${details.brand} · ${details.name} · ${duration}`);
     paragraph(card, `${details.specialist}. Miejsce: ${entry.location ?? details.location}`);
-    paragraph(card, entry.price_label ?? 'Cena do ustalenia');
+    paragraph(card, details.priceLabel);
     paragraph(card, `Telefon: ${entry.phone}`);
     paragraph(card, `Status: ${entry.status === 'confirmed' ? 'Zarezerwowana' : 'Anulowana'}`);
     paragraph(card, `WhatsApp: ${labels[entry.notification]}${entry.updated_at ? ' (pierwotny termin; zmianę przekaż osobno)' : ''}`);
@@ -375,20 +343,6 @@ document.querySelector('#create-email-consent').addEventListener('change', event
   input.required = event.target.checked;
   if (!event.target.checked) input.value = '';
 });
-wireMutation(document.querySelector('#admin-offer'), '/api/admin/offer', () => {
-  const form = document.querySelector('#admin-offer');
-  const prices = {};
-  for (const input of form.querySelectorAll('[data-price]')) {
-    const [whole, fraction = ''] = input.value.replace(',', '.').split('.');
-    prices[input.dataset.price] = {
-      amount: input.value === '' ? null : Number(whole) * 100 + Number(fraction.padEnd(2, '0')),
-      mode: form.querySelector(`[data-mode="${input.dataset.price}"]`).value,
-    };
-  }
-  return {
-    revision: Number(form.dataset.revision), prices,
-  };
-}, () => { delete document.querySelector('#admin-offer').dataset.loaded; });
 wireMutation(document.querySelector('#admin-block'), '/api/admin/blocks', () => ({
   id: crypto.randomUUID(), specialistId: document.querySelector('#block-specialist').value,
   date: document.querySelector('#block-date').value, time: document.querySelector('#block-time').value,

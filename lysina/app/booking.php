@@ -37,11 +37,12 @@ function services(): array
     $catalog = [
         ['id' => 'smp', 'name' => 'Konsultacja SMP', 'minutes' => 30, 'specialistId' => 'misseye-1'],
         ['id' => 'brwi', 'name' => 'Konsultacja PM — makijaż permanentny', 'minutes' => 30, 'specialistId' => 'misseye-1'],
-        ['id' => 'smp-1', 'name' => 'Mikropigmentacja skóry głowy — 1 etap', 'minutes' => 200, 'specialistId' => 'misseye-1'],
-        ['id' => 'smp-2', 'name' => 'Mikropigmentacja skóry głowy — 2 etap', 'minutes' => 200, 'specialistId' => 'misseye-1'],
-        ['id' => 'smp-3', 'name' => 'Mikropigmentacja skóry głowy — 3 etap', 'minutes' => 220, 'specialistId' => 'misseye-1'],
+        ['id' => 'smp-1', 'name' => 'SMP — sesja 1 z planu konsultacji', 'minutes' => 150, 'specialistId' => 'misseye-1'],
+        ['id' => 'smp-2', 'name' => 'SMP — sesja 2 z planu konsultacji', 'minutes' => 150, 'specialistId' => 'misseye-1'],
+        ['id' => 'smp-3', 'name' => 'SMP — sesja 3 z planu konsultacji', 'minutes' => 150, 'specialistId' => 'misseye-1'],
+        ['id' => 'smp-4', 'name' => 'SMP — sesja 4 z planu konsultacji', 'minutes' => 150, 'specialistId' => 'misseye-1'],
         ['id' => 'henna', 'name' => 'Brwi — regulacja i henna', 'minutes' => 60, 'specialistId' => 'misseye-1'],
-        ['id' => 'pm-zabieg', 'name' => 'Makijaż permanentny', 'minutes' => 220, 'specialistId' => 'misseye-1'],
+        ['id' => 'pm-zabieg', 'name' => 'Makijaż permanentny — sesja zabiegowa', 'minutes' => 150, 'specialistId' => 'misseye-1'],
     ];
     $people = array_column(specialists(), null, 'id');
     return array_map(static function (array $service) use ($people): array {
@@ -49,7 +50,8 @@ function services(): array
         return [
             ...$service, 'brand' => $person['brand'], 'specialist' => $person['name'],
             'location' => $person['location'], 'reservedMinutes' => roundedMinutes($service['minutes']),
-            'firstConsultationFree' => in_array($service['id'], ['smp', 'brwi'], true),
+            'isConsultation' => in_array($service['id'], ['smp', 'brwi'], true),
+            'isTreatmentSession' => in_array($service['id'], ['smp-1', 'smp-2', 'smp-3', 'smp-4', 'pm-zabieg'], true),
         ];
     }, $catalog);
 }
@@ -427,7 +429,7 @@ final class BookingStore
             $offer = $data['offer'] ?? defaultOffer();
             return [
                 'slots' => $slots, 'offerRevision' => $offer['revision'],
-                'priceLabel' => priceLabel($offer['prices'][$service]),
+                'priceLabel' => publicPriceLabel(serviceFor($service)),
                 'location' => visitLocation($service)['label'],
             ];
         });
@@ -455,7 +457,7 @@ final class BookingStore
             }
             $offer = $data['offer'] ?? defaultOffer();
             if ($request['offerRevision'] !== null && $request['offerRevision'] !== $offer['revision']) {
-                throw new HttpError(409, 'Oferta uległa zmianie. Sprawdź aktualną cenę i miejsce przed ponownym zapisem.');
+                throw new HttpError(409, 'Ustawienia usług uległy zmianie. Odśwież formularz i wybierz termin ponownie.');
             }
             if ($request['emailConsent'] && !$emailEnabled) {
                 throw new HttpError(400, 'Przypomnienia e-mail są obecnie wyłączone. Zapisz wizytę bez tej zgody lub skontaktuj się z managerem.');
@@ -465,6 +467,7 @@ final class BookingStore
             }
             $start = instant($request['date'], $request['time']);
             $stamp = $now->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d\TH:i:s.v\Z');
+            $appointmentPrice = appointmentPrice(serviceFor($request['service']));
             $booking = [
                 'id' => uuid(), 'request_id' => $request['requestId'],
                 'date' => $request['date'], 'time' => $request['time'], 'service' => $request['service'],
@@ -477,8 +480,8 @@ final class BookingStore
                 'status' => 'confirmed', 'created_at' => $stamp,
                 'notification' => $request['whatsappConsent'] ? ($automated ? 'pending' : 'unconfigured') : 'not_requested',
                 'message_id' => null, 'notification_started_at' => null,
-                'price_label' => priceLabel($offer['prices'][$request['service']]),
-                'price' => $offer['prices'][$request['service']],
+                'price_label' => priceLabel($appointmentPrice),
+                'price' => $appointmentPrice,
                 'location' => visitLocation($request['service'])['label'],
                 'email' => $request['email'], 'email_consent' => $request['emailConsent'],
                 'email_notification' => $request['emailConsent'] ? 'pending' : 'not_requested',
@@ -902,7 +905,7 @@ function publicBooking(array $booking): array
         'service' => $service['name'], 'minutes' => bookingMinutes($booking), 'status' => $booking['status'],
         'reservedMinutes' => bookingReservedMinutes($booking),
         'brand' => $service['brand'], 'specialist' => $service['specialist'],
-        'location' => $location, 'priceLabel' => $booking['price_label'] ?? 'Cena do ustalenia',
+        'location' => $location, 'priceLabel' => publicPriceLabel($service),
         'emailReminder' => $booking['email_notification'] ?? 'not_requested',
         'specialistId' => bookingSpecialist($booking),
         'notification' => $booking['notification'],

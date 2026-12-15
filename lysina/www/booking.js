@@ -28,46 +28,23 @@ function syncEmailField() {
 }
 emailConsent.addEventListener('change', syncEmailField);
 
-function showOffer() {
-  const container = document.querySelector('#offer-catalog');
-  container.replaceChildren();
-  for (const person of config.specialists) {
-    const section = document.createElement('section');
-    const title = document.createElement('h3');
-    title.textContent = person.brand;
-    section.append(title);
-    const list = document.createElement('dl');
-    list.className = 'offer-list';
-    for (const item of config.services.filter(item => item.specialistId === person.id)) {
-      const row = document.createElement('div');
-      const name = document.createElement('dt');
-      name.textContent = item.name;
-      const duration = document.createElement('small');
-      duration.textContent = `${item.minutes} min`;
-      name.append(duration);
-      const price = document.createElement('dd');
-      const amount = document.createElement('strong');
-      amount.textContent = item.firstConsultationFree ? 'Pierwsza GRATIS' : item.priceLabel;
-      price.append(amount);
-      if (item.firstConsultationFree) {
-        row.className = 'offer-consultation';
-        const next = document.createElement('small');
-        next.textContent = `Kolejne: ${item.priceLabel}`;
-        price.append(next);
-      }
-      row.append(name, price);
-      list.append(row);
-    }
-    section.append(list);
-    container.append(section);
-  }
-  document.querySelector('#offer-status').hidden = true;
+function priceDescription(details) {
+  if (details.isConsultation) return 'Bezpłatna konsultacja z wizualizacją spodziewanego efektu.';
+  return details.isTreatmentSession
+    ? 'Cenę zabiegu i liczbę etapów ustalimy podczas konsultacji.'
+    : 'Cenę usługi uzgodnimy przed wizytą.';
 }
 
-function consultationPrice(details, label) {
-  return details.firstConsultationFree
-    ? `Pierwsza konsultacja GRATIS (uprawnienie potwierdza manager). Kolejne: ${label}`
-    : label;
+function formatDuration(minutes) {
+  if (minutes % 60 === 0) return `${minutes / 60} godz.`;
+  if (minutes >= 60) return `${Math.floor(minutes / 60)} godz. ${minutes % 60} min`;
+  return `${minutes} min`;
+}
+
+function durationDescription(details, reservedMinutes = details.reservedMinutes) {
+  return details.isTreatmentSession
+    ? `Sesja trwa około 2–3 godz.; w kalendarzu blokujemy ${formatDuration(reservedMinutes)}`
+    : `Czas wizyty: ${formatDuration(details.minutes)}; w kalendarzu blokujemy ${formatDuration(reservedMinutes)}`;
 }
 
 function offsetDate(value, days) {
@@ -113,9 +90,9 @@ async function loadSlots() {
     return;
   }
   document.querySelector('#booking-provider').textContent =
-    `${details.specialist} · ${details.location}.`;
+    `Wizyta ze specjalistką ${details.specialist}. Miejsce potwierdzimy przed spotkaniem.`;
   const sequence = ++loadSequence;
-  document.querySelector('#booking-price').textContent = 'Sprawdzam cenę…';
+  document.querySelector('#booking-price').textContent = priceDescription(details);
   selectedTime = '';
   slots.replaceChildren();
   loading = true;
@@ -129,25 +106,39 @@ async function loadSlots() {
     if (sequence !== loadSequence) return;
     const times = availability.slots;
     config.offer.revision = availability.offerRevision;
-    document.querySelector('#booking-price').textContent = consultationPrice(details, availability.priceLabel);
+    document.querySelector('#booking-price').textContent = priceDescription(details);
     document.querySelector('#booking-provider').textContent =
-      `${details.specialist} · Miejsce w wybranym dniu: ${availability.location}.`;
+      `Wizyta ze specjalistką ${details.specialist}. Miejsce potwierdzimy przed spotkaniem.`;
     daysStrip.replaceChildren();
     for (const day of days) {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'date-choice';
       button.setAttribute('aria-pressed', String(day.date === date.value));
-      const label = new Intl.DateTimeFormat('pl-PL', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
-        .format(new Date(`${day.date}T12:00:00Z`));
-      button.textContent = `${label} · ${day.count ? `${day.count} terminów` : 'brak'}`;
+      const dateValue = new Date(`${day.date}T12:00:00Z`);
+      const weekday = new Intl.DateTimeFormat('pl-PL', { weekday: 'short', timeZone: 'UTC' }).format(dateValue);
+      const dateLabel = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(dateValue);
+      const countLabel = day.count === 1 ? '1 wolny termin'
+        : day.count % 10 >= 2 && day.count % 10 <= 4 && (day.count % 100 < 12 || day.count % 100 > 14)
+          ? `${day.count} wolne terminy` : `${day.count} wolnych terminów`;
+      const dayName = document.createElement('span');
+      dayName.className = 'date-choice-weekday';
+      dayName.textContent = weekday;
+      const dayDate = document.createElement('strong');
+      dayDate.className = 'date-choice-date';
+      dayDate.textContent = dateLabel;
+      const availabilityLabel = document.createElement('small');
+      availabilityLabel.className = 'date-choice-count';
+      availabilityLabel.textContent = day.count ? countLabel : 'brak miejsc';
+      button.setAttribute('aria-label', `${weekday} ${dateLabel}: ${day.count ? countLabel : 'brak wolnych terminów'}`);
+      button.append(dayName, dayDate, availabilityLabel);
       button.disabled = day.count === 0;
       button.addEventListener('click', () => { date.value = day.date; loadSlots(); });
       daysStrip.append(button);
     }
     document.querySelector('#booking-prev-days').disabled = date.value <= config.today;
     document.querySelector('#booking-next-days').disabled = offsetDate(date.value, 7) > config.maxDate;
-    document.querySelector('#booking-duration').textContent = `Czas usługi: ${details.minutes} min. W kalendarzu: ${details.reservedMinutes} min (zaokrąglenie czasu w górę do pełnej godziny). Starty co 30 minut.`;
+    document.querySelector('#booking-duration').textContent = `${durationDescription(details)} · Starty co 30 minut.`;
     for (const time of times) {
       const button = document.createElement('button');
       button.type = 'button';
@@ -157,7 +148,7 @@ async function loadSlots() {
       button.addEventListener('click', () => {
         selectedTime = time;
         slots.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-        message(`Wybrano ${date.value}, godz. ${time}. ${details.name} · usługa ${details.minutes} min, rezerwacja ${details.reservedMinutes} min.`);
+        message(`Wybrano ${date.value}, godz. ${time}. ${details.name} · ${durationDescription(details)}.`);
         updateSubmit();
       });
       slots.append(button);
@@ -168,7 +159,6 @@ async function loadSlots() {
       : 'Brak wolnych godzin. Wybierz inny dzień lub skontaktuj się przez WhatsApp.');
   } catch (error) {
     if (sequence === loadSequence) {
-      document.querySelector('#booking-price').textContent = 'Nie można potwierdzić ceny — skontaktuj się z managerem.';
       message(`${error.message} Zmień datę, aby spróbować ponownie.`, true);
     }
   } finally {
@@ -238,7 +228,7 @@ form.addEventListener('submit', async event => {
     });
     const details = config.services.find(item => item.id === frozenRequest.service);
     document.querySelector('#booking-summary').textContent =
-      `${booking.brand} · ${booking.service} — ${booking.date}, godz. ${booking.time} (czas polski). Usługa: ${booking.minutes} min, czas zajęty w kalendarzu: ${booking.reservedMinutes} min. ${booking.specialist}. Miejsce: ${booking.location}. ${consultationPrice(details, booking.priceLabel)}.`;
+      `${booking.brand} · ${booking.service} — ${booking.date}, godz. ${booking.time} (czas polski). ${durationDescription(details, booking.reservedMinutes)}. ${booking.specialist}. Miejsce: ${booking.location}. ${priceDescription(details)}`;
     document.querySelector('#booking-reference').textContent = `Numer rezerwacji: ${booking.id}`;
     document.querySelector('#booking-notification').textContent = notificationMessages[booking.notification];
     document.querySelector('#booking-email-notification').textContent = booking.emailReminder === 'pending'
@@ -333,20 +323,20 @@ for (const link of document.querySelectorAll('[data-service]')) {
 
 async function init() {
   if (location.protocol === 'file:') {
-    document.querySelector('#offer-status').textContent = 'Cennik wymaga uruchomienia strony przez serwer. Ceny potwierdź z managerem.';
-    message('Rezerwacje wymagają uruchomienia serwera. Otwórz stronę przez adres http://127.0.0.1:3000, a nie bezpośrednio z pliku.', true);
+    message('Rezerwacje wymagają uruchomienia serwera. Otwórz stronę przez adres http://127.0.0.1:3001, a nie bezpośrednio z pliku.', true);
     return;
   }
   try {
     config = await api('/api/config');
-    showOffer();
     for (const person of config.specialists) {
       const group = document.createElement('optgroup');
       group.label = person.brand;
       for (const item of config.services.filter(item => item.specialistId === person.id)) {
         const option = document.createElement('option');
         option.value = item.id;
-        option.textContent = `${item.name}${item.firstConsultationFree ? ' — pierwsza GRATIS' : ''} (${item.minutes} min)`;
+        const duration = item.isConsultation ? ' · bezpłatna konsultacja'
+          : item.isTreatmentSession ? ' · sesja 2–3 godz.' : ` · ${formatDuration(item.minutes)}`;
+        option.textContent = `${item.name}${duration}`;
         group.append(option);
       }
       service.append(group);
@@ -367,9 +357,6 @@ async function init() {
     fields.disabled = false;
     await loadSlots();
   } catch (error) {
-    if (!document.querySelector('#offer-status').hidden) {
-      document.querySelector('#offer-status').textContent = `${error.message} Cennik jest chwilowo niedostępny — ceny potwierdź z managerem.`;
-    }
     message(`${error.message} Rezerwacje są chwilowo niedostępne — skontaktuj się przez WhatsApp.`, true);
   }
 }

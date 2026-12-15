@@ -136,8 +136,14 @@ function handleApi(
     $store->recoverEmailReminders(new DateTimeImmutable());
     if ($method === 'GET' && $path === '/api/config') {
         $now = new DateTimeImmutable();
+        $catalog = $store->catalog();
+        $services = array_map(static function (array $service): array {
+            unset($service['price']);
+            return $service;
+        }, $catalog['services']);
         return [200, [
-            ...$store->catalog(),
+            'services' => $services, 'specialists' => $catalog['specialists'],
+            'offer' => ['revision' => $catalog['offer']['revision']],
             'today' => localDate($now), 'maxDate' => lastDate($now),
             'timezone' => ZONE, 'whatsappNumber' => WHATSAPP_NUMBER,
             'automatedWhatsApp' => $config['whatsapp'] !== null,

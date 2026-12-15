@@ -20,11 +20,15 @@ function validateOffer(mixed $offer): void
         throw new RuntimeException('Invalid offer settings.');
     }
     $ids = array_column(services(), 'id');
-    if (count($offer['prices']) !== count($ids)) {
+    $priceIds = array_keys($offer['prices']);
+    $missing = array_values(array_diff($ids, $priceIds));
+    if (array_diff($priceIds, $ids) !== [] || ($missing !== [] && $missing !== ['smp-4'])) {
         throw new RuntimeException('Incomplete service prices.');
     }
     foreach ($ids as $id) {
-        validatePrice($offer['prices'][$id] ?? null);
+        if (array_key_exists($id, $offer['prices'])) {
+            validatePrice($offer['prices'][$id]);
+        }
     }
 }
 
@@ -43,13 +47,35 @@ function priceLabel(array $price): string
         : ($price['mode'] === 'from' ? 'od ' : '') . number_format($price['amount'] / 100, 2, ',', ' ') . ' zł';
 }
 
+function offerPrice(array $offer, string $service): array
+{
+    return $offer['prices'][$service] ?? ['amount' => null, 'mode' => 'fixed'];
+}
+
+function appointmentPrice(array $service): array
+{
+    return $service['isConsultation']
+        ? ['amount' => 0, 'mode' => 'fixed']
+        : ['amount' => null, 'mode' => 'fixed'];
+}
+
+function publicPriceLabel(array $service): string
+{
+    if ($service['isConsultation']) {
+        return 'Bezpłatna konsultacja';
+    }
+    return $service['isTreatmentSession']
+        ? 'Cena ustalana podczas konsultacji'
+        : 'Cena do uzgodnienia przed wizytą';
+}
+
 function offerCatalog(array $data): array
 {
     $offer = $data['offer'] ?? defaultOffer();
     return [
         'services' => array_map(static fn ($service) => [
-            ...$service, 'price' => $offer['prices'][$service['id']],
-            'priceLabel' => priceLabel($offer['prices'][$service['id']]),
+            ...$service, 'price' => offerPrice($offer, $service['id']),
+            'priceLabel' => publicPriceLabel($service),
         ], services()),
         'specialists' => specialists(), 'offer' => $offer,
     ];

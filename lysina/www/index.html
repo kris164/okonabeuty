@@ -175,58 +175,31 @@
   <div class="wrap nav">
     <a class="logo" href="#" aria-label="Lysina — strona główna"><img src="/media/lysina-logo.png" alt="Lysina"></a>
     <ul>
-      <li><a href="#cennik">Cennik</a></li>
+      <li><a href="#rezerwacja">Kalendarz</a></li>
+      <li><a href="#cennik">Ceny i plan</a></li>
       <li><a href="#warto-wiedziec">Informacje</a></li>
       <li><a href="#uslugi">Usługi</a></li>
       <li><a href="#kontakt">Kontakt</a></li>
-      <li><a class="cta" href="#rezerwacja">Rezerwuj</a></li>
+      <li><a class="cta" href="#rezerwacja">Wybierz termin</a></li>
     </ul>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap hero-layout">
-    <div class="hero-copy">
-      <span class="badge">MissEye · Wielkopolska</span>
-      <h1>SMP.<br><em>Konkretny plan dla Ciebie.</em></h1>
-      <p>Mikropigmentacja skóry głowy i makijaż permanentny. Poznaj możliwości, wybierz termin i porozmawiajmy o efekcie, na którym Ci zależy.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#rezerwacja">Umów konsultację</a>
-        <a class="btn btn-ghost" href="#cennik">Zobacz cennik <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="hero-facts">
-        <span><strong>SMP</strong><small>Mikropigmentacja skóry głowy</small></span>
-        <span><strong>PM</strong><small>Makijaż permanentny</small></span>
-        <span><strong>Twoje tempo</strong><small>Konsultacja przed decyzją</small></span>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <img src="media/misseye-gabinet.webp" width="720" height="1280" fetchpriority="high" decoding="async" alt="Specjalistka MissEye — mikropigmentacja skóry głowy i makijaż permanentny.">
-      <div class="hero-photo-caption">
-        <span class="hero-photo-mark" aria-hidden="true"><svg class="brand-mark"><use href="#mark-eye"/></svg></span>
-        <span><strong>MissEye</strong><small>Precyzja. Subtelność. Ty.</small></span>
-        <a href="#misseye" aria-label="Poznaj ofertę MissEye">↗</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="booking" id="rezerwacja">
   <div class="wrap">
-    <p class="kicker">Rezerwacje online</p>
-    <h2 class="title">Zarezerwuj czas dla siebie.</h2>
-    <p class="lead">Wybierz usługę, dzień i godzinę. Zakres i cenę zabiegu omówisz ze specjalistką; kolejne etapy rezerwuje się osobno.</p>
-    <p class="booking-note booking-area">Września · Poznań · Środa Wielkopolska · Gniezno · Słupca · Wielkopolska<br>Miejsce wizyty ustal z managerem przed spotkaniem.</p>
+    <p class="kicker">Kalendarz MissEye · rezerwacje online</p>
+    <h2 class="title">Wybierz termin. Resztę ustalimy razem.</h2>
+    <p class="lead">Zarezerwuj bezpłatną konsultację lub kolejną sesję. Konsultacja obejmuje wizualizację spodziewanego efektu; wtedy ustalamy plan, liczbę etapów i cenę.</p>
     <div class="booking-layout">
       <div class="booking-calendar">
         <h3 class="calendar-heading">Wybierz termin wizyty</h3>
         <form class="booking-form" id="booking-form">
           <fieldset class="booking-fields" id="booking-fields" disabled>
-            <label>Usługa MissEye
+            <label>Co chcesz zarezerwować?
               <select id="booking-service" name="service" required></select>
             </label>
             <p class="booking-provider" id="booking-provider" aria-live="polite"></p>
-            <p id="booking-price" aria-live="polite"></p>
+            <p id="booking-price" class="booking-price-summary" aria-live="polite"></p>
             <label>Data
               <input id="booking-date" name="date" type="date" required>
             </label>
@@ -280,11 +253,13 @@
       </div>
       <aside class="booking-sidebar">
         <section class="public-offer" id="cennik" aria-labelledby="offer-title">
-          <h3 id="offer-title">Cennik usług</h3>
-          <p class="offer-promotion"><strong>Pierwsza konsultacja MissEye GRATIS.</strong> Uprawnienie potwierdza manager; ceny konsultacji poniżej dotyczą kolejnych wizyt.</p>
-          <p>Wszystkie kwoty w PLN. „Od” to cena początkowa. Brak kwoty oznacza cenę do ustalenia z managerem. Rezerwacja nie pobiera opłaty.</p>
-          <p id="offer-status" role="status">Wczytuję cennik…</p>
-          <div id="offer-catalog" class="offer-columns"></div>
+          <h3 id="offer-title">Proste zasady cen i etapów</h3>
+          <ul class="offer-rules">
+            <li><strong>Konsultacja jest bezpłatna</strong> i obejmuje wizualizację spodziewanego efektu.</li>
+            <li>Cenę zabiegu i indywidualny plan ustalamy podczas konsultacji — bez cennika „od”.</li>
+            <li>Zwykle plan obejmuje do 3 etapów; czasem wystarczą 2 albo potrzebne będą 4.</li>
+            <li>Każda sesja zabiegowa trwa około 2–3 godzin. Kolejne etapy rezerwujesz osobno.</li>
+          </ul>
         </section>
         <div class="booking-info">
         <h3 class="title">Kiedy się spotkamy?</h3>
@@ -293,7 +268,7 @@
           <li>Sobota: 10:00–20:00</li>
           <li>Niedziela: brak zapisów online</li>
         </ul>
-        <p class="booking-note">Godziny MissEye według czasu polskiego. Rezerwacje do 90 dni naprzód. Wszystkie usługi MissEye korzystają z jednego kalendarza. Zapis nie blokuje Booksy.</p>
+        <p class="booking-note">Godziny MissEye według czasu polskiego. Rezerwacje do 90 dni naprzód. Obszar wizyt: Września, Poznań, Środa Wielkopolska, Gniezno i Słupca. Miejsce potwierdzimy przed spotkaniem.</p>
         <a class="btn btn-primary" href="https://wa.me/48665638033" target="_blank" rel="noopener noreferrer">Napisz na WhatsApp</a>
         <a class="manager-quick-contact" href="tel:+48665638033" aria-label="Zadzwoń do managera: +48 665 638 033">
           <span>Twój kontakt do managera</span>
@@ -310,6 +285,33 @@
       <p>Imię, telefon, wybrana usługa i termin są zapisywane w systemie rezerwacji MissEye. Dostęp do rezerwacji ma manager w celu organizacji wizyty i kontaktu (działania przed zawarciem i wykonanie umowy, art. 6 ust. 1 lit. b RODO). Bez tych danych rezerwacja online nie jest możliwa. Nie podawaj tutaj informacji o stanie zdrowia. W sprawie dostępu do danych, ich poprawienia, usunięcia lub ograniczenia przetwarzania skontaktuj się przez WhatsApp: +48 665 638 033. Przysługuje Ci prawo wniesienia skargi do Prezesa UODO.</p>
       <p>Opcjonalne potwierdzenie WhatsApp jest obsługiwane przez Meta na podstawie dobrowolnej zgody (art. 6 ust. 1 lit. a RODO), którą możesz wycofać przez kontakt z salonem. Dane nie są publikowane w kalendarzu. Pełne dane administratora, okres przechowywania i informacje o dostawcach hostingu oraz transferach danych wymagają uzupełnienia przed publicznym uruchomieniem rezerwacji.</p>
       <p>Opcjonalny adres e-mail zapisujemy wyłącznie po osobnej zgodzie na przypomnienie (art. 6 ust. 1 lit. a RODO). Przekazujemy go dostawcy poczty hostingu w celu wysłania organizacyjnej wiadomości, bez marketingu. Wycofanie zgody przez managera zatrzymuje kolejne przypomnienia i usuwa adres z rezerwacji; wiadomości już wysłanej nie można cofnąć.</p>
+    </div>
+  </div>
+</section>
+
+<section class="hero">
+  <div class="wrap hero-layout">
+    <div class="hero-copy">
+      <span class="badge">MissEye · Wielkopolska</span>
+      <h1>SMP.<br><em>Konkretny plan dla Ciebie.</em></h1>
+      <p>Mikropigmentacja skóry głowy i makijaż permanentny. Poznaj możliwości, wybierz termin i porozmawiajmy o efekcie, na którym Ci zależy.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#rezerwacja">Umów konsultację</a>
+        <a class="btn btn-ghost" href="#cennik">Zasady cen i planu <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-facts">
+        <span><strong>SMP</strong><small>Mikropigmentacja skóry głowy</small></span>
+        <span><strong>PM</strong><small>Makijaż permanentny</small></span>
+        <span><strong>Twoje tempo</strong><small>Konsultacja przed decyzją</small></span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="media/misseye-gabinet.webp" width="720" height="1280" fetchpriority="high" decoding="async" alt="Specjalistka MissEye — mikropigmentacja skóry głowy i makijaż permanentny.">
+      <div class="hero-photo-caption">
+        <span class="hero-photo-mark" aria-hidden="true"><svg class="brand-mark"><use href="#mark-eye"/></svg></span>
+        <span><strong>MissEye</strong><small>Precyzja. Subtelność. Ty.</small></span>
+        <a href="#misseye" aria-label="Poznaj ofertę MissEye">↗</a>
+      </div>
     </div>
   </div>
 </section>
@@ -339,8 +341,8 @@
       <article class="knowledge-card">
         <span class="knowledge-label">03 / konsultacja</span>
         <h3>Ile trwa konsultacja i co zawiera</h3>
-        <p>Konsultacja SMP trwa 30 minut. Omawiamy Twoje oczekiwania, możliwości, plan, czas i cenę ewentualnego zabiegu.</p>
-        <a href="#cennik">Sprawdź cennik <span aria-hidden="true">↗</span></a>
+        <p>Konsultacja SMP trwa 30 minut. Omawiamy Twoje oczekiwania, możliwości, wizualizację spodziewanego efektu, plan, czas i cenę ewentualnego zabiegu.</p>
+        <a href="#cennik">Poznaj zasady cen <span aria-hidden="true">↗</span></a>
       </article>
       <article class="knowledge-card knowledge-card-faq">
         <span class="knowledge-label">04 / informacje</span>
@@ -351,7 +353,11 @@
         </details>
         <details>
           <summary>Ile kosztuje pierwsza konsultacja?</summary>
-          <p>Może być bezpłatna. Uprawnienie potwierdza manager; ceny kolejnych wizyt sprawdzisz w cenniku.</p>
+          <p>Tak. Konsultacja jest bezpłatna i obejmuje wizualizację spodziewanego efektu. Wtedy omawiamy też cenę i plan.</p>
+        </details>
+        <details>
+          <summary>Ile sesji obejmuje zabieg?</summary>
+          <p>Najczęściej do 3 etapów; czasem wystarczą 2 albo potrzebne będą 4. Liczbę ustalimy podczas konsultacji. Jedna sesja trwa około 2–3 godzin, a każdy termin rezerwujesz osobno.</p>
         </details>
         <details>
           <summary>Gdzie odbędzie się wizyta?</summary>
@@ -396,7 +402,7 @@
   <div class="wrap">
     <div class="section-heading">
       <div><p class="kicker">Poznaj ofertę</p><h2 class="title">Dwa kierunki. Jedno uważne podejście.</h2></div>
-      <p class="lead">Wybierz temat, który chcesz omówić, i <a href="#cennik">sprawdź cennik</a>.</p>
+      <p class="lead">Wybierz temat i <a href="#rezerwacja">zarezerwuj bezpłatną konsultację</a>.</p>
     </div>
     <div class="brand-services">
       <article class="brand-group misseye-group" id="misseye">
@@ -410,7 +416,7 @@
           </div>
         </div>
         <p class="specialist-caption">Najpierw słucham, potem proponuję rozwiązania dopasowane do Twoich oczekiwań.</p>
-        <a class="consultation-offer" href="#rezerwacja" data-service="smp"><strong>Zacznijmy od rozmowy</strong><small>Pierwsza konsultacja może być bezpłatna. Zapytaj managera i wybierz termin ↗</small></a>
+        <a class="consultation-offer" href="#rezerwacja" data-service="smp"><strong>Zacznijmy od rozmowy</strong><small>Bezpłatna konsultacja z wizualizacją spodziewanego efektu — wybierz termin ↗</small></a>
         <div class="service-pair">
           <div class="service-detail">
             <span class="service-code">SMP</span>
@@ -448,7 +454,7 @@
       <div class="step">
         <div class="n">Krok 03</div>
         <h3>Omówmy możliwości</h3>
-        <p>Podczas spotkania porozmawiacie o oczekiwaniach, możliwościach, cenie i czasie ewentualnego zabiegu.</p>
+        <p>Podczas bezpłatnej konsultacji przygotujemy wizualizację spodziewanego efektu i ustalimy cenę oraz liczbę etapów.</p>
       </div>
       <div class="step">
         <div class="n">Krok 04</div>
